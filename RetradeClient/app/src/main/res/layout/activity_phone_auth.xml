@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md_theme_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="28dp">
+
+        <!-- Back button -->
+        <ImageButton
+            android:id="@+id/phone_btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_back"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_marginTop="16dp"
+            app:tint="@color/md_theme_onBackground"/>
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Phone Verification"
+            android:textColor="@color/md_theme_onBackground"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:layout_marginTop="24dp"/>
+
+        <TextView
+            android:id="@+id/phone_tv_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter your phone number to receive a verification code"
+            android:textColor="@color/md_theme_outline"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Phone number input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/phone_layout_phone"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:hint="Phone number (+94771234567)"
+            app:boxStrokeColor="@color/md_theme_primary"
+            app:hintTextColor="@color/md_theme_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/phone_input_phone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="phone"
+                android:textColor="@color/md_theme_onBackground"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- OTP input (hidden initially) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/phone_layout_otp"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="Enter OTP code"
+            android:visibility="gone"
+            app:boxStrokeColor="@color/md_theme_primary"
+            app:hintTextColor="@color/md_theme_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/phone_input_otp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberPassword"
+                android:maxLength="6"
+                android:textColor="@color/md_theme_onBackground"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Send OTP button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/phone_btn_send_otp"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Send OTP"
+            android:textSize="16sp"
+            android:layout_marginTop="28dp"
+            app:backgroundTint="@color/md_theme_primary"
+            android:textColor="@color/md_theme_onPrimary"
+            app:cornerRadius="12dp"/>
+
+        <!-- Verify OTP button (hidden initially) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/phone_btn_verify_otp"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Verify OTP"
+            android:textSize="16sp"
+            android:layout_marginTop="12dp"
+            android:visibility="gone"
+            app:backgroundTint="@color/md_theme_primary"
+            android:textColor="@color/md_theme_onPrimary"
+            app:cornerRadius="12dp"/>
+
+        <!-- Resend -->
+        <TextView
+            android:id="@+id/phone_tv_resend"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Resend OTP"
+            android:textColor="@color/md_theme_primary"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginTop="16dp"
+            android:visibility="gone"
+            android:layout_gravity="center"/>
+
+    </LinearLayout>
+</ScrollView>

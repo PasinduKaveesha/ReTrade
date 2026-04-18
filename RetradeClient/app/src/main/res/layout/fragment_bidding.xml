@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md_theme_background">
+
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/md_theme_surface">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/bidding_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_back"
+            app:navigationIconTint="@color/md_theme_onBackground"
+            app:title="Place Your Bid"
+            app:titleTextColor="@color/md_theme_onBackground"/>
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Item title -->
+            <TextView
+                android:id="@+id/bidding_tv_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="NVIDIA RTX 3080 Ti"
+                android:textColor="@color/md_theme_onBackground"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
+
+            <!-- Current bid -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Current Highest Bid"
+                android:textColor="@color/md_theme_outline"
+                android:textSize="13sp"
+                android:layout_marginTop="16dp"/>
+
+            <TextView
+                android:id="@+id/bidding_tv_current_bid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="LKR 85,000"
+                android:textColor="@color/md_theme_primary"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"/>
+
+            <!-- Commitment fee card -->
+            <LinearLayout
+                android:id="@+id/bidding_layout_fee"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/md_theme_surfaceVariant"
+                android:padding="16dp"
+                android:layout_marginTop="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Commitment Fee Required"
+                    android:textColor="@color/md_theme_onBackground"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="You need to pay the LKR 200 commitment fee to unlock bidding."
+                    android:textColor="@color/md_theme_outline"
+                    android:textSize="13sp"
+                    android:layout_marginTop="6dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bidding_btn_pay_fee"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="Pay LKR 200 Commitment Fee"
+                    android:textSize="14sp"
+                    android:layout_marginTop="12dp"
+                    app:backgroundTint="@color/md_theme_primary"
+                    android:textColor="@color/md_theme_onPrimary"
+                    app:cornerRadius="8dp"/>
+
+            </LinearLayout>
+
+            <!-- Bid input section (hidden until fee paid) -->
+            <LinearLayout
+                android:id="@+id/bidding_layout_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginTop="20dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your Bid Amount"
+                    android:textColor="@color/md_theme_onBackground"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <!-- Bid amount row with +/- -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="12dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/bidding_btn_minus"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:text="-"
+                        android:textSize="20sp"
+                        app:strokeColor="@color/md_theme_primary"
+                        android:textColor="@color/md_theme_primary"
+                        app:cornerRadius="8dp"/>
+
+                    <TextView
+                        android:id="@+id/bidding_tv_bid_amount"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="LKR 85,200"
+                        android:textColor="@color/md_theme_primary"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:gravity="center"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/bidding_btn_plus"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:text="+"
+                        android:textSize="20sp"
+                        app:strokeColor="@color/md_theme_primary"
+                        android:textColor="@color/md_theme_primary"
+                        app:cornerRadius="8dp"/>
+
+                </LinearLayout>
+
+                <!-- Quick increment buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/bidding_btn_plus500"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="+500"
+                        android:textSize="13sp"
+                        app:strokeColor="@color/md_theme_outline"
+                        android:textColor="@color/md_theme_onBackground"
+                        app:cornerRadius="8dp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/bidding_btn_plus1000"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="+1000"
+                        android:textSize="13sp"
+                        app:strokeColor="@color/md_theme_outline"
+                        android:textColor="@color/md_theme_onBackground"
+                        app:cornerRadius="8dp"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/bidding_btn_plus2000"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_weight="1"
+                        android:text="+2000"
+                        android:textSize="13sp"
+                        app:strokeColor="@color/md_theme_outline"
+                        android:textColor="@color/md_theme_onBackground"
+                        app:cornerRadius="8dp"/>
+
+                </LinearLayout>
+
+                <!-- Submit bid button -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/bidding_btn_submit"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="Submit Bid"
+                    android:textSize="16sp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="24dp"
+                    app:backgroundTint="@color/md_theme_primary"
+                    android:textColor="@color/md_theme_onPrimary"
+                    app:cornerRadius="12dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

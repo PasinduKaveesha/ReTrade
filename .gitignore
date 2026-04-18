@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+
+# All three project builds
+retrade-client/build/
+retrade-admin/build/
+retrade-backend/target/
