@@ -291,13 +291,10 @@ Use `application.properties.example` as the template.
 ## 👨‍💻 Author
 
 **Pasindu Kaveesha Meepawala**
-Student ID: 200310712520
 Java Institute for Advanced Technology
-Handheld Device Programming II — Final Project
 
 ---
 
 ## 📄 License
 
-This project was developed as an academic submission.
 All rights reserved © 2026 Pasindu Kaveesha Meepawala.
